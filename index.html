@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PraxAi | AI der frigør 10+ timer om ugen til rekrutteringsbureauer</title>
+    <meta name="description" content="Vi bygger AI-agenter og træner jeres team. Fra 50/50 til 80/20. Book en gratis 15-minutters snak.">
+    <style>
+        :root {
+            --navy: #161B35;
+            --teal: #00E5CC;
+            --teal-dark: #00C4B0;
+            --teal-light: #E6FFFB;
+            --purple: #7C5CFC;
+            --purple-light: #F3F0FF;
+            --white: #FFFFFF;
+            --light-bg: #F8FAFC;
+            --dark-text: #0F172A;
+            --mid-gray: #64748B;
+            --border-gray: #E2E8F0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--light-bg); color: var(--dark-text); line-height: 1.6; }
+        h1, h2, h3 { font-weight: 600; line-height: 1.2; }
+        .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-gray); }
+        .nav-container { max-width: 1160px; margin: 0 auto; padding: 1rem 4vw; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; font-size: 1.25rem; font-weight: 500; color: var(--dark-text); }
+        .logo span { color: var(--teal); }
+        .nav-links { display: none; align-items: center; gap: 2rem; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+        .nav-links a { text-decoration: none; color: var(--mid-gray); font-size: 0.875rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--dark-text); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.625rem 1.25rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--teal); color: var(--navy); }
+        .btn-primary:hover { background: var(--teal-dark); }
+        .btn-secondary { background: var(--white); color: var(--dark-text); border: 1px solid var(--border-gray); }
+        .hero { min-height: calc(100vh - 73px); display: flex; align-items: center; padding: 4rem 4vw; }
+        .hero-container { max-width: 1160px; margin: 0 auto; display: grid; gap: 3rem; align-items: center; }
+        @media (min-width: 1024px) { .hero-container { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; } }
+        .kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 1rem; }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; margin-bottom: 1.5rem; }
+        .hero h1 span { display: block; color: var(--teal-dark); }
+        .hero p { font-size: 1.125rem; color: var(--mid-gray); max-width: 540px; margin-bottom: 2rem; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        .trust-bar { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: var(--teal-light); border-radius: 0.75rem; font-size: 0.875rem; }
+        .hero-visual { background: var(--navy); border-radius: 1.5rem; padding: 2rem; color: var(--white); }
+        .visual-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem; }
+        .metric-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 1rem; margin-bottom: 0.75rem; }
+        .metric-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+        .metric-value { font-size: 1.25rem; font-weight: 600; color: var(--teal); }
+        .pain-points { padding: 5rem 4vw; background: var(--navy); color: var(--white); }
+        .section-container { max-width: 1160px; margin: 0 auto; }
+        .pain-points h2 { font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 3rem; }
+        .pain-grid { display: grid; gap: 1.5rem; }
+        @media (min-width: 768px) { .pain-grid { grid-template-columns: repeat(3, 1fr); } }
+        .pain-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.5rem; }
+        .pain-icon { width: 3rem; height: 3rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.25rem; }
+        .pain-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+        .pain-card p { color: rgba(255,255,255,0.7); font-size: 0.9375rem; }
+        .services { padding: 5rem 4vw; }
+        .section-header { margin-bottom: 3rem; }
+        .section-header h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.5rem; }
+        .section-header p { color: var(--mid-gray); font-size: 1.125rem; }
+        .services-grid { display: grid; gap: 1.5rem; }
+        @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+        .service-card { background: var(--white); border: 1px solid var(--border-gray); border-radius: 1.5rem; padding: 1.75rem; position: relative; }
+        .service-badge { position: absolute; top: 1.25rem; right: 1.25rem; background: var(--purple-light); color: var(--purple); font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.75rem; border-radius: 9999px; }
+        .service-icon { width: 2.5rem; height: 2.5rem; background: var(--teal-light); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.125rem; }
+        .service-price { font-size: 0.875rem; font-weight: 600; color: var(--purple); margin-bottom: 0.5rem; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .service-card > p { color: var(--mid-gray); margin-bottom: 1.25rem; }
+        .service-features { list-style: none; margin-bottom: 1.5rem; }
+        .service-features li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .check { color: var(--teal-dark); font-weight: 700; }
+        .process { padding: 5rem 4vw; background: var(--navy); color: var(--white); }
+        .process h2 { font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 3rem; }
+        .process-grid { display: grid; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
+        .process-step { text-align: center; padding: 1.5rem; }
+        .step-number { width: 3rem; height: 3rem; background: var(--teal); color: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 0 auto 1rem; }
+        .process-step h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .process-step p { font-size: 0.875rem; color: rgba(255,255,255,0.7); }
+        .process-footer { text-align: center; margin-top: 2rem; padding: 1rem; background: var(--teal-light); color: var(--dark-text); border-radius: 0.75rem; font-size: 0.875rem; }
+        .results { padding: 5rem 4vw; }
+        .results h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 3rem; }
+        .results-grid { display: grid; gap: 1.5rem; }
+        @media (min-width: 768px) { .results-grid { grid-template-columns: repeat(3, 1fr); } }
+        .result-card { background: var(--white); border: 1px solid var(--border-gray); border-radius: 1rem; padding: 2rem; text-align: center; }
+        .result-number { font-size: 3rem; font-weight: 700; color: var(--teal-dark); line-height: 1; margin-bottom: 0.75rem; }
+        .result-card p { color: var(--mid-gray); font-size: 0.9375rem; }
+        .differentiator { padding: 5rem 4vw; background: var(--purple-light); }
+        .differentiator h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1.5rem; }
+        .differentiator p { font-size: 1.125rem; color: var(--mid-gray); max-width: 700px; margin-bottom: 1.5rem; }
+        .differentiator strong { display: block; font-size: 1.25rem; color: var(--dark-text); margin-top: 1.5rem; }
+        .cta-section { padding: 5rem 4vw; text-align: center; }
+        .cta-section h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+        .cta-section > p { color: var(--mid-gray); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2rem; }
+        .calendly-wrapper { max-width: 800px; margin: 0 auto 1.5rem; background: var(--white); border: 1px solid var(--border-gray); border-radius: 1rem; overflow: hidden; }
+        .calendly-placeholder { padding: 4rem 2rem; text-align: center; color: var(--mid-gray); }
+        .faq { padding: 5rem 4vw; background: var(--light-bg); }
+        .faq h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 2rem; }
+        .faq-list { max-width: 800px; }
+        details { background: var(--white); border: 1px solid var(--border-gray); border-radius: 0.75rem; margin-bottom: 0.75rem; overflow: hidden; }
+        summary { padding: 1.25rem; font-weight: 500; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+        summary::after { content: '+'; font-size: 1.25rem; color: var(--teal-dark); }
+        details[open] summary::after { content: '−'; }
+        details p { padding: 0 1.25rem 1.25rem; color: var(--mid-gray); }
+        .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border-gray); padding: 1rem 4vw; z-index: 40; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        footer { padding: 2rem 4vw; border-top: 1px solid var(--border-gray); margin-bottom: 60px; }
+        .footer-content { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.875rem; color: var(--mid-gray); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { color: var(--mid-gray); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="8" fill="#161B35"/><path d="M10 12h14M10 17h10M10 22h6" stroke="#00E5CC" stroke-width="2" stroke-linecap="round"/></svg>
+                Prax<span>ai</span>
+            </a>
+            <div class="nav-links">
+                <a href="#process">Sådan virker det</a>
+                <a href="#services">Pakker</a>
+                <a href="#results">Resultater</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <a href="#book" class="btn btn-primary">Book en snak</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <p class="kicker">AI til rekrutteringsbureauer</p>
+                <h1>Fra 50/50 til 80/20.<span>Få tiden tilbage.</span></h1>
+                <p>Vi bygger AI-agenter til rekrutteringsbureauer der sparer 10-15 timer om ugen på admin og koordinering. Og vi træner jeres team til at bruge dem.</p>
+                <div class="hero-buttons">
+                    <a href="#book" class="btn btn-primary">Book gratis 15-min snak</a>
+                    <a href="#process" class="btn btn-secondary">Se hvordan det virker</a>
+                </div>
+                <div class="trust-bar"><span>✓</span> Gratis indledende samtale. Vi siger ærligt til, hvis AI ikke er det rigtige næste skridt.</div>
+            </div>
+            <div class="hero-visual">
+                <p class="visual-label">Aktive forløb</p>
+                <div class="metric-card"><p class="metric-label">Leadflow: Aktiv</p><p class="metric-value">Bookingrate +32%</p></div>
+                <div class="metric-card"><p class="metric-label">Ops Auto: Live</p><p class="metric-value">12 t/uge sparet</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pain-points" id="pain">
+        <div class="section-container">
+            <h2>Lyder det bekendt?</h2>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">⏱</div>
+                    <h3>Halvdelen af ugen går til noget andet</h3>
+                    <p>Jeres konsulenter bruger 20-25 timer om ugen på kandidatopfølgning, afslag på mail, jobopslag på tværs af platforme og interviewkoordinering. Tid der kunne gå til rekruttering.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">?</div>
+                    <h3>I ved det kan hjælpe, men ikke hvordan</h3>
+                    <p>Markedet er fyldt med buzzwords og værktøjer. Ingen fortæller jer præcist hvad der virker for et rekrutteringsbureau, og hvordan I får teamet til faktisk at bruge det.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">✕</div>
+                    <h3>Det virker i en uge, så går det i glemmebogen</h3>
+                    <p>I har måske prøvet AI før. Men uden træning og integration i dagligdagen bliver det aldrig en naturlig del af arbejdsgangen. Så er I tilbage til start.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Sådan får I tiden tilbage</h2>
+                <p>Alt fra første analyse til fuld integration og træning.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <p class="service-price">Fra 3.500 kr.</p>
+                    <h3>AI Workflow Audit</h3>
+                    <p>Find de hurtige gevinster først. Vi gennemgår jeres processer og identificerer præcist hvor AI kan spare mest tid.</p>
+                    <ul class="service-features">
+                        <li><span class="check">✓</span> 90-minutters dybdegående analyse</li>
+                        <li><span class="check">✓</span> Prioriteret roadmap med tidsbesparelser</li>
+                        <li><span class="check">✓</span> Præcist estimat på timegevinst</li>
+                    </ul>
+                    <a href="#book" class="btn btn-secondary">Book en audit</a>
+                </div>
+                <div class="service-card">
+                    <span class="service-badge">Anbefalet</span>
+                    <div class="service-icon">🤖</div>
+                    <p class="service-price">Fra 12.500 kr.</p>
+                    <h3>AI Agenter & Automatisering</h3>
+                    <p>Få systemerne der arbejder mens I sover. Vi bygger skræddersyede AI-agenter til jeres specifikke workflows.</p>
+                    <ul class="service-features">
+                        <li><span class="check">✓</span> 2-5 custom AI-workflows</li>
+                        <li><span class="check">✓</span> Integration med jeres systemer</li>
+                        <li><span class="check">✓</span> Træning af teamet</li>
+                    </ul>
+                    <a href="#book" class="btn btn-secondary">Se konkrete eksempler</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <p class="service-price">Fra 5.000 kr./session</p>
+                    <h3>AI Workshops & Træning</h3>
+                    <p>Gør teamet selvkørende. Hands-on workshops der giver jeres konsulenter konkrete færdigheder.</p>
+                    <ul class="service-features">
+                        <li><span class="check">✓</span> Praktisk, hands-on format</li>
+                        <li><span class="check">✓</span> Tilpasset rekrutteringsbranchen</li>
+                        <li><span class="check">✓</span> Materiale til fremtidig brug</li>
+                    </ul>
+                    <a href="#book" class="btn btn-secondary">Hør om workshop-formatet</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <p class="service-price">Kontakt os</p>
+                    <h3>Fuld AI Transformation</h3>
+                    <p>Vi bliver jeres AI-partner. Den komplette pakke: Analyse, implementering og løbende optimering.</p>
+                    <ul class="service-features">
+                        <li><span class="check">✓</span> Alt fra audit til drift</li>
+                        <li><span class="check">✓</span> Løbende support og optimering</li>
+                        <li><span class="check">✓</span> Månedlig opfølgning</li>
+                    </ul>
+                    <a href="#book" class="btn btn-secondary">Book uforpligtende møde</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="section-container">
+            <h2>Sådan kommer I i gang</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Gratis snak</h3>
+                    <p>15 minutter. Vi vurderer om der er et match. Ingen salg, bare en ærlig vurdering.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Analyse & plan</h3>
+                    <p>Uge 1. Vi identificerer de workflows der giver størst tidsgevinst først.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Byg & implementér</h3>
+                    <p>Uge 2-3. Vi bygger agenterne og integrerer i jeres eksisterende systemer.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Træn & optimér</h3>
+                    <p>Uge 4. Vi træner teamet og finjusterer indtil det kører.</p>
+                </div>
+            </div>
+            <div class="process-footer"><strong>Output i hvert trin:</strong> klar beslutning, ikke bare rådgivning.</div>
+        </div>
+    </section>
+
+    <section class="results" id="results">
+        <div class="section-container">
+            <h2>Det er ikke teori. Det er timer tilbage.</h2>
+            <div class="results-grid">
+                <div class="result-card"><div class="result-number">10-15</div><p>timer om ugen sparet på admin per konsulent</p></div>
+                <div class="result-card"><div class="result-number">3-4</div><p>uger fra første snak til fuld drift</p></div>
+                <div class="result-card"><div class="result-number">80%</div><p>adoption-rate når vi træner teamet</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="differentiator">
+        <div class="section-container">
+            <h2>Vi bygger. Vi træner. Det virker.</h2>
+            <p>De fleste AI-konsulenter gør ét af to: De leverer en strategirapport der samler støv. Eller de dropper et værktøj og forsvinder.</p>
+            <p>Vi gør begge dele. Vi bygger systemerne der passer til jer. Og vi træner teamet til at bruge dem. Det er derfor det faktisk virker.</p>
+            <strong>Det er ikke rocket science. Det er bare det, der skal til.</strong>
+        </div>
+    </section>
+
+    <section class="cta-section" id="book">
+        <div class="section-container">
+            <h2>Book en gratis 15-minutters snak</h2>
+            <p>Vi vurderer jeres situation og siger ærligt til, hvis AI ikke er det rigtige næste skridt. Ingen forpligtelser.</p>
+            <div class="calendly-wrapper">
+                <div class="calendly-placeholder">
+                    <p><strong>[Indsæt Calendly embed her]</strong></p>
+                    <p>https://calendly.com/praxai/info</p>
+                </div>
+            </div>
+            <p>Eller skriv til <a href="mailto:hej@praxai.dk" style="color: var(--teal-dark);">hej@praxai.dk</a></p>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="section-container">
+            <h2>Ofte stillede spørgsmål</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>Hvad koster det at komme i gang?</summary>
+                    <p>Vores AI Workflow Audit starter fra 3.500 kr. og giver jer en komplet oversigt over jeres AI-muligheder. Typisk tjener den sig selv ind hvis vi finder bare én arbejdsgang der kan automatiseres.</p>
+                </details>
+                <details>
+                    <summary>Hvor lang tid tager det?</summary>
+                    <p>En typisk implementering tager 3-4 uger. Simple automationer kan være klar på få dage. Vi prioriterer de hurtigste gevinster først.</p>
+                </details>
+                <details>
+                    <summary>Skal vi have teknisk viden?</summary>
+                    <p>Nej. Vi bygger systemerne og træner jeres team. I skal bare vide hvordan jeres arbejde fungerer i dag.</p>
+                </details>
+                <details>
+                    <summary>Arbejder I med vores eksisterende systemer?</summary>
+                    <p>Ja. Vi integrerer med de værktøjer I allerede bruger. Outlook, LinkedIn, jeres CRM, whatever. AI skal passe ind, ikke omvendt.</p>
+                </details>
+                <details>
+                    <summary>Hvad hvis det ikke virker for os?</summary>
+                    <p>Så siger vi det. Vi er ærlige om hvor AI giver mening og hvor det ikke gør. Ingen pointe i at sælge noget der ikke skaber værdi.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky-bar">
+        <p>Vil du se jeres konkrete AI-potentiale?</p>
+        <a href="#book" class="btn btn-primary">Book gratis snak</a>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>Praktisk AI til danske virksomheder · CVR 43404776</p>
+            <div class="footer-links">
+                <a href="mailto:hej@praxai.dk">hej@praxai.dk</a>
+                <a href="https://linkedin.com/in/rasmushommelgaard" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
